@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+    </style>
+</head>
+<body class="font-['Poppins'] bg-black px-16 text-white">
+    <div class="py-8">
+        <div class="flex gap-10 items-center">
+            <i class="bi bi-house text-2xl"></i>
+            <div class="flex font-medium gap-5 text-[15px] items-center">
+                <p>Kompetitor</p>
+                <p>Rating/Ulasan</p>
+            </div>
+        </div>
+        <div class="mt-10">
+            <h1 class="text-4xl font-semibold">Halo, Selamat Datang Bengkel Gusti!</h1>
+            <p class="mt-2 text-gray-400">Lihat bagaimana performa tokomu dibandingkan dengan kompetitor lainnya</p>    
+        </div>
+        <div class="bg-[#1B1816] rounded-lg py-3 px-3 w-fit mt-10">
+            <div class="flex gap-3">
+                <div name="tracking-section" class="bg-[#0D0D0D] flex flex-col gap-5 rounded-lg px-5 py-5 border border-white/10">
+                    <div class="flex gap-2 items-center">
+                        <i class="bi bi-geo-alt text-orange-500"></i>
+                        <p class="text-orange-500 text-[20px] font-semibold">Tracking</p>
+                    </div>
+                    <p name="description" class="text-[13px] mb-10 text-gray-300 leading-relaxed">
+                        Fitur tracking ini membantu kamu memantau <br>dan menganalisis keberadaan kompetitor di <br>sekitar lokasi bengkel secara visual dan terstruktur.<br> sistem akan menampilkan zona radius <br><span class="text-orange-300 font-semibold">3 km</span>, <span class="text-orange-300 font-semibold">5 km</span>, dan <span class="text-orange-300 font-semibold">10 km</span> dari titik lokasi tokomu, <br>sehingga kamu bisa melihat seberapa padat persaingan <br> di area terdekat hingga area yang lebih luas.
+                    </p>
+                    <div class="relative mx-auto flex h-80 w-80 items-center justify-center">
+                        <!-- ring 10km (paling luar) -->
+                        <div class="absolute inset-0 rounded-full border border-white/10 bg-white/5"></div>
+                        <span class="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-xs text-orange-300">
+                            10 km
+                        </span>
+                        <!-- ring 5km -->
+                        <div class="absolute inset-10 rounded-full border border-white/15 bg-white/5"></div>
+                        <span class="absolute top-1/2 -right-3 -translate-y-1/2 rounded-full bg-black/70 px-3 py-1 text-xs text-orange-400">
+                            5 km
+                        </span>
+                        <!-- ring 3km -->
+                        <div class="absolute inset-20 rounded-full border border-white/25 bg-white/5"></div>
+                        <span class="absolute bottom-10 left-1/2 -translate-x-1/2 rounded-full bg-black/70 px-3 py-1 text-xs text-orange-500">
+                            3 km
+                        </span>
+                        <!-- center icon -->
+                        <div class="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#1A1A1A] ring-1 ring-orange-500/30 shadow-lg shadow-orange-500/10">
+                            <i class="bi bi-geo-alt text-2xl text-orange-500"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-3">
+                    <div class="bg-[#0D0D0D] flex flex-col gap-5 rounded-lg px-5 py-5 border border-white/10">
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-intersect text-orange-500"></i>
+                            <p class="text-orange-500 text-[20px] font-semibold">Kompetitor</p>
+                        </div>
+                        <div name="competitor-stats" class="w-full">
+                            <table class="w-full text-sm whitespace-nowrap">
+                                <thead>
+                                    <tr class="text-left text-gray-400 border-b border-white/10">
+                                        <th class="pb-4 px-6 font-medium min-w-[80px]">No</th>
+                                        <th class="pb-4 px-6 font-medium min-w-[180px]">Nama Kompetitor</th>
+                                        <th class="pb-4 px-6 font-medium min-w-[80px]">Jarak</th>
+                                        <th class="pb-4 px-6 font-medium min-w-[100px]">Rating</th>
+                                        <th class="pb-4 px-6 font-medium min-w-[80px]">Ulasan</th>
+                                        <th class="pb-4 px-6 font-medium min-w-[120px]">Latitude</th>
+                                        <th class="pb-4 px-6 font-medium min-w-[120px]">Longitude</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-gray-300">
+                                    <tr class="border-b border-white/5">
+                                        <td class="py-4 px-6">1</td>
+                                        <td class="py-4 px-6">Bengkel Maju Jaya</td>
+                                        <td class="py-4 px-6 text-orange-400">3 km</td>
+                                        <td class="py-4 px-6"><span class="text-yellow-400">★</span> 4.5</td>
+                                        <td class="py-4 px-6">128</td>
+                                        <td class="py-4 px-6 text-gray-500">-6.2088</td>
+                                        <td class="py-4 px-6 text-gray-500">106.8456</td>
+                                    </tr>
+                                    <tr class="border-b border-white/5">
+                                        <td class="py-4 px-6">2</td>
+                                        <td class="py-4 px-6">Auto Service 88</td>
+                                        <td class="py-4 px-6 text-orange-400">3 km</td>
+                                        <td class="py-4 px-6"><span class="text-yellow-400">★</span> 4.2</td>
+                                        <td class="py-4 px-6">95</td>
+                                        <td class="py-4 px-6 text-gray-500">-6.2150</td>
+                                        <td class="py-4 px-6 text-gray-500">106.8500</td>
+                                    </tr>
+                                    <tr class="border-b border-white/5">
+                                        <td class="py-4 px-6">3</td>
+                                        <td class="py-4 px-6">Bengkel Harapan</td>
+                                        <td class="py-4 px-6 text-orange-400">5 km</td>
+                                        <td class="py-4 px-6"><span class="text-yellow-400">★</span> 4.8</td>
+                                        <td class="py-4 px-6">210</td>
+                                        <td class="py-4 px-6 text-gray-500">-6.2200</td>
+                                        <td class="py-4 px-6 text-gray-500">106.8600</td>
+                                    </tr>
+                                    <tr class="border-b border-white/5">
+                                        <td class="py-4 px-6">4</td>
+                                        <td class="py-4 px-6">Service Motor Cepat</td>
+                                        <td class="py-4 px-6 text-orange-400">5 km</td>
+                                        <td class="py-4 px-6"><span class="text-yellow-400">★</span> 4.0</td>
+                                        <td class="py-4 px-6">67</td>
+                                        <td class="py-4 px-6 text-gray-500">-6.2250</td>
+                                        <td class="py-4 px-6 text-gray-500">106.8650</td>
+                                    </tr>
+                                    <tr class="border-b border-white/5">
+                                        <td class="py-4 px-6">5</td>
+                                        <td class="py-4 px-6">Bengkel Sumber Rezeki</td>
+                                        <td class="py-4 px-6 text-orange-400">10 km</td>
+                                        <td class="py-4 px-6"><span class="text-yellow-400">★</span> 4.6</td>
+                                        <td class="py-4 px-6">156</td>
+                                        <td class="py-4 px-6 text-gray-500">-6.2300</td>
+                                        <td class="py-4 px-6 text-gray-500">106.8700</td>
+                                    </tr>
+                                    <tr class="border-b border-white/5">
+                                        <td class="py-4 px-6">6</td>
+                                        <td class="py-4 px-6">Mekanik Professional</td>
+                                        <td class="py-4 px-6 text-orange-400">10 km</td>
+                                        <td class="py-4 px-6"><span class="text-yellow-400">★</span> 4.3</td>
+                                        <td class="py-4 px-6">89</td>
+                                        <td class="py-4 px-6 text-gray-500">-6.2350</td>
+                                        <td class="py-4 px-6 text-gray-500">106.8750</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="bg-[#0D0D0D] flex flex-col gap-5 rounded-lg px-5 py-5 border border-white/10">
+                        <div class="flex items-center gap-2">
+                            <i class="bi bi-bar-chart-line text-orange-500"></i>
+                            <p class="text-orange-500 text-[20px] font-semibold">Insight Ulasan Pertanggal</p>
+                        </div>
+                        <div class="w-full h-64">
+                            <canvas id="reviewsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <script>
+                        const ctx = document.getElementById('reviewsChart').getContext('2d');
+                        new Chart(ctx, {
+                            type: 'line',
+                            data: {
+                                labels: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14'],
+                                datasets: [{
+                                    label: 'Ulasan',
+                                    data: [8, 12, 15, 10, 18, 22, 14, 16, 11, 20, 25, 19, 13, 17],
+                                    borderColor: '#f97316',
+                                    backgroundColor: 'rgba(249, 115, 22, 0.1)',
+                                    borderWidth: 2,
+                                    fill: true,
+                                    tension: 0.4,
+                                    pointBackgroundColor: '#f97316',
+                                    pointBorderColor: '#fff',
+                                    pointBorderWidth: 2,
+                                    pointRadius: 5
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        display: true,
+                                        labels: {
+                                            color: '#9ca3af',
+                                            font: { family: 'Poppins' }
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    x: {
+                                        grid: { color: 'rgba(255,255,255,0.05)' },
+                                        ticks: { color: '#9ca3af', font: { family: 'Poppins' } }
+                                    },
+                                    y: {
+                                        grid: { color: 'rgba(255,255,255,0.05)' },
+                                        ticks: { color: '#9ca3af', font: { family: 'Poppins' } }
+                                    }
+                                }
+                            }
+                        });
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
